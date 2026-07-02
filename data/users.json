@@ -1,0 +1,10 @@
+[
+  {
+    "id": "admin-user-id",
+    "name": "Store Admin",
+    "email": "ajayaulakhajay@gmail.com",
+    "address": "123 Commerce Ave, Retail City",
+    "role": "admin",
+    "cart": []
+  }
+]

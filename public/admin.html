@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropWeb Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="topbar">
+      <div class="brand">DropWeb Admin</div>
+      <button id="logoutButton" class="button button-ghost">Logout</button>
+    </header>
+    <main class="section-large">
+      <h1>Product Upload and Order Dashboard</h1>
+      <section class="section-light">
+        <h2>Add New Product</h2>
+        <form id="adminForm" class="admin-form" enctype="multipart/form-data">
+          <label>Product title</label>
+          <input id="adminTitle" type="text" required />
+          <label>Description</label>
+          <textarea id="adminDescription"></textarea>
+          <label>Category</label>
+          <input id="adminCategory" type="text" />
+          <label>Price</label>
+          <input id="adminPrice" type="number" step="0.01" required />
+          <label>Image URL</label>
+          <input id="adminImageUrl" type="url" />
+          <label>Or upload image</label>
+          <input id="adminImageFile" type="file" accept="image/*" />
+          <button class="button button-primary">Upload product</button>
+        </form>
+      </section>
+      <section class="section-light">
+        <h2>Order Dashboard</h2>
+        <div id="adminOrders" class="order-list"></div>
+      </section>
+    </main>
+    <script>
+      const adminApi = {
+        profile: '/api/profile',
+        login: '/api/login',
+        logout: '/api/logout',
+        adminCreate: '/api/admin/products',
+        orders: '/api/orders'
+      };
+
+      async function fetchAdminProfile() {
+        const res = await fetch(adminApi.profile);
+        if (!res.ok) {
+          window.location.href = '/';
+          return;
+        }
+        const user = await res.json();
+        if (user.role !== 'admin') {
+          alert('Admin access required.');
+          window.location.href = '/';
+          return;
+        }
+      }
+
+      async function loadOrders() {
+        const res = await fetch(adminApi.orders);
+        if (!res.ok) return;
+        const orders = await res.json();
+        document.getElementById('adminOrders').innerHTML = orders.map(order => `
+          <article class="order-card">
+            <header>
+              <div>
+                <h3>Order #${order.id.slice(0, 8)}</h3>
+                <p>${new Date(order.createdAt).toLocaleString()}</p>
+              </div>
+              <strong>${order.status}</strong>
+            </header>
+            <p>${order.items.length} product(s) • $${order.total.toFixed(2)}</p>
+            <p><strong>Customer:</strong> ${order.name} • ${order.email}</p>
+            <p><strong>Address:</strong> ${order.address}</p>
+          </article>
+        `).join('');
+      }
+
+      async function uploadProduct(event) {
+        event.preventDefault();
+        const form = document.getElementById('adminForm');
+        const formData = new FormData(form);
+        const res = await fetch(adminApi.adminCreate, {
+          method: 'POST',
+          body: formData
+        });
+        const result = await res.json();
+        if (!res.ok) return alert(result.error || 'Upload failed.');
+        alert('Product uploaded successfully.');
+        form.reset();
+      }
+
+      async function logout() {
+        await fetch(adminApi.logout, { method: 'POST' });
+        window.location.href = '/';
+      }
+
+      document.getElementById('adminForm').addEventListener('submit', uploadProduct);
+      document.getElementById('logoutButton').addEventListener('click', logout);
+      fetchAdminProfile();
+      loadOrders();
+    </script>
+  </div>
+</body>
+</html>

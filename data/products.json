@@ -1,0 +1,26 @@
+[
+  {
+    "id": "prod-1",
+    "title": "Smart Living Speaker",
+    "description": "Premium voice-enabled speaker with ambient lighting and wireless charging.",
+    "category": "Electronics",
+    "price": 69.99,
+    "image": "https://images.unsplash.com/photo-1512499617640-c2f999018b72?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-2",
+    "title": "Eco Home Essentials Kit",
+    "description": "A sustainable starter set for a modern home, curated for dropshipping success.",
+    "category": "Home",
+    "price": 39.95,
+    "image": "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-3",
+    "title": "Fitness Recovery Set",
+    "description": "Massage roller, resistance band, and recovery kit designed for active shoppers.",
+    "category": "Fitness",
+    "price": 29.99,
+    "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+  }
+]
