@@ -1,0 +1,11 @@
+[
+  {
+    "id": "admin-user-id",
+    "name": "Store Admin",
+    "email": "admin@dropweb.local",
+    "password": "$2a$10$VnZVNd5VyDx8wL.UfB9rree8QgbfG7P4QVOl7uAx2p6ouL7jWpm2i",
+    "address": "123 Commerce Ave, Retail City",
+    "role": "admin",
+    "cart": []
+  }
+]

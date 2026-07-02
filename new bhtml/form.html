@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Account Registration Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="form-card">
+    <h1 class="form-title">Account Registration</h1>
+    <p class="form-subtitle">Create your account details with a clean, professional look.</p>
+    <form class="styled-form">
+      <p class="required-note">(*) Required fields</p>
+
+    <label>Account Type *</label>
+    <div class="account-row">
+      <label><input type="radio" name="accountType" value="personal" checked> Personal Account</label>
+      <label><input type="radio" name="accountType" value="business"> Business Account</label>
+    </div>
+    <br><br>
+
+    <label>First Name *</label><br>
+    <input type="text" name="firstName" required><br><br>
+
+    <label>Last Name *</label><br>
+    <input type="text" name="lastName" required><br><br>
+
+    <label>Country/Region</label><br>
+    <select name="country">
+      <option value="United States" selected>United States</option>
+    </select><br><br>
+
+    <label>Street Address *</label><br>
+    <input type="text" name="streetAddress" required><br><br>
+
+    <label>Street Address 2</label><br>
+    <input type="text" name="streetAddress2"><br><br>
+
+    <label>City *</label><br>
+    <input type="text" name="city" required><br><br>
+
+    <label>State/Province *</label><br>
+    <select name="state" required>
+      <option value="">Select State or Province</option>
+      <option value="CA">California</option>
+      <option value="NY">New York</option>
+      <option value="TX">Texas</option>
+      <!-- Add more states as needed -->
+    </select><br><br>
+
+    <label>ZIP/Postal Code *</label><br>
+    <input type="text" name="zip" required><br><br>
+
+    <p>Only used for questions related to your order.</p>
+
+    <label>Phone Number *</label><br>
+    <input type="tel" name="phone" required><br><br>
+
+    <input type="submit" value="Submit" class="submit-btn">
+    </form>
+  </div>
+</body>
+</html>

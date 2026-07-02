@@ -1,0 +1,17 @@
+{
+  "name": "drop-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dropshipping storefront with login, cart, admin product upload, and order checkout.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:python": "py app.py"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.18.4",
+    "express-session": "^1.17.4",
+    "uuid": "^9.0.0"
+  }
+}
