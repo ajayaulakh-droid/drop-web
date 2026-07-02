@@ -3,130 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DropWeb | Smart Dropshipping Store</title>
+  <title>Astarr Life | Exclusive Merchandise & Pop Culture Collections</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">DropWeb</div>
+    <div class="brand">⭐ Astarr Life</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search merchandise..." id="searchInput" />
+    </div>
     <nav class="nav-links">
       <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
+      <a href="#shop">Shop</a>
       <a href="#orders">Orders</a>
+      <a href="/admin">Admin</a>
       <button id="loginButton" class="button button-ghost">Login</button>
     </nav>
   </header>
 
+  <nav class="category-nav">
+    <button class="category-btn active" data-category="all">All Items</button>
+    <button class="category-btn" data-category="anime">Anime</button>
+    <button class="category-btn" data-category="gaming">Gaming</button>
+    <button class="category-btn" data-category="pop-culture">Pop Culture</button>
+    <button class="category-btn" data-category="lifestyle">Lifestyle</button>
+    <button class="category-btn" data-category="limited">Limited Edition</button>
+  </nav>
+
   <main>
-    <section id="home" class="hero section-large">
-      <div class="hero-copy">
-        <span class="eyebrow">Fast, modern dropshipping</span>
-        <h1>Launch your online store with premium product curation, checkout, and admin tools.</h1>
-        <p>Beautiful storefront, built-in login, cart management, order checkout, and product upload for admins. Start selling today.</p>
-        <div class="hero-actions">
-          <button id="shopNowButton" class="button button-primary">Browse Products</button>
-          <button id="adminDemoButton" class="button button-secondary">Admin Portal</button>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="card-glow"></div>
-        <div class="hero-cards">
-          <div class="product-card">
-            <span>New arrival</span>
-            <h3>Luxury Home Decor</h3>
-            <p>Stylish picks for elegant living spaces.</p>
-          </div>
-          <div class="product-card accent">
-            <span>Hot pick</span>
-            <h3>Minimalist electronics</h3>
-            <p>High demand products ready to ship.</p>
-          </div>
-        </div>
+    <section id="home" class="hero minimalist-hero">
+      <div class="hero-content">
+        <h1>Curated Merch for Pop Culture Lovers</h1>
+        <p>Exclusive collections of anime, gaming, and lifestyle merchandise handpicked just for you</p>
+        <button id="shopNowButton" class="button button-primary">Start Shopping</button>
       </div>
     </section>
 
-    <section id="products" class="section-light section-large">
+    <section class="featured-collection">
+      <div class="collection-card featured">
+        <div class="collection-image">🔥</div>
+        <h3>Hot Drops This Week</h3>
+        <p>Limited edition items that won't last long</p>
+        <a href="#shop" class="link-btn">Explore →</a>
+      </div>
+      <div class="collection-card">
+        <div class="collection-image">✨</div>
+        <h3>New Arrivals</h3>
+        <p>Latest merchandise fresh from curators</p>
+        <a href="#shop" class="link-btn">Browse →</a>
+      </div>
+      <div class="collection-card">
+        <div class="collection-image">💎</div>
+        <h3>Mystery Boxes</h3>
+        <p>Surprise yourself with premium mystery drops</p>
+        <a href="#shop" class="link-btn">Unbox →</a>
+      </div>
+    </section>
+
+    <section id="shop" class="section-light section-large">
       <div class="section-head">
-        <span class="eyebrow">Featured items</span>
-        <h2>Curated products for instant scaling</h2>
+        <h2>Our Collections</h2>
+        <p>Hand-picked merchandise from your favorite universes</p>
       </div>
       <div id="productGrid" class="product-grid"></div>
     </section>
 
-    <section id="about" class="section-large split-section">
+    <section id="about" class="section-large split-section why-us">
       <div>
-        <span class="eyebrow">Why DropWeb?</span>
-        <h2>Created for entrepreneurs who want a powerful online presence.</h2>
-        <p>DropWeb provides a premium storefront experience with all the order, cart, and user management features your customers expect.</p>
+        <h2>Why Shop Astarr Life?</h2>
+        <p>We believe great merch brings fans together. That's why every item is carefully selected and shipped with care.</p>
         <ul class="feature-list">
-          <li>Secure user login and registration</li>
-          <li>Smart cart and checkout system</li>
-          <li>Admin product upload and order dashboard</li>
-          <li>Responsive design for every screen</li>
+          <li>✅ 100% authentic merchandise</li>
+          <li>🚚 Fast shipping across India</li>
+          <li>💳 Secure Razorpay checkout</li>
+          <li>🎁 Exclusive drops & limited editions</li>
+          <li>💬 Responsive customer support</li>
         </ul>
       </div>
       <div class="stats-card">
-        <div><strong>+120</strong><span>Products ready</span></div>
-        <div><strong>24/7</strong><span>Responsive support lookalike UI</span></div>
-        <div><strong>100%</strong><span>Mobile-ready and modern</span></div>
+        <div><strong>10K+</strong><span>Happy Fans</span></div>
+        <div><strong>500+</strong><span>Items In Stock</span></div>
+        <div><strong>24/7</strong><span>Support</span></div>
       </div>
     </section>
 
-    <section class="section-large dark-section" id="cartSection">
-      <div class="section-head white-text">
-        <span class="eyebrow">Shopping made simple</span>
-        <h2>Add products, review cart, and checkout smoothly.</h2>
+    <section id="how-it-works" class="section-large simple-steps">
+      <h2>Shop in 3 Simple Steps</h2>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Browse</h3>
+          <p>Explore curated collections from anime to gaming</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Select & Pay</h3>
+          <p>Add to cart and checkout securely with Razorpay</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Receive & Enjoy</h3>
+          <p>Get your merch delivered and love every moment</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-large clean-cart" id="cartSection">
+      <div class="section-head">
+        <h2>Your Cart</h2>
       </div>
       <div class="cart-overview">
         <div class="cart-card">
-          <h3>Cart</h3>
+          <h3>Order Summary</h3>
           <div id="cartItems"></div>
           <div class="cart-footer">
             <strong>Total:</strong>
-            <span id="cartTotal">$0.00</span>
+            <span id="cartTotal">₹0</span>
           </div>
-          <button id="checkoutButton" class="button button-primary">Checkout</button>
         </div>
         <div class="checkout-card">
-          <h3>Delivery Details</h3>
-          <label>Address</label>
-          <textarea id="addressInput" placeholder="Enter your shipping address"></textarea>
-          <p>Pay securely with Razorpay for Indian customers.</p>
-          <button id="checkoutButton" class="button button-primary">Pay with Razorpay</button>
+          <h3>Delivery Information</h3>
+          <label>Shipping Address</label>
+          <textarea id="addressInput" placeholder="Enter your complete delivery address"></textarea>
+          <p style="margin-top: 12px; font-size: 0.9em; color: #666;">🔒 Secure payment powered by Razorpay</p>
+          <button id="checkoutButton" class="button button-primary" style="width: 100%; margin-top: 16px;">Complete Purchase</button>
         </div>
       </div>
     </section>
 
     <section id="orders" class="section-large section-light">
       <div class="section-head">
-        <span class="eyebrow">Order management</span>
-        <h2>Track orders and review purchase history.</h2>
+        <h2>Your Orders</h2>
+        <p>Track your merchandise orders and delivery status</p>
       </div>
       <div id="orderList" class="order-list"></div>
     </section>
 
-    <section class="section-large split-section" id="adminSection">
+    <section class="section-large newsletter-section">
       <div>
-        <span class="eyebrow">Admin panel</span>
-        <h2>Upload new products and monitor orders.</h2>
-        <p>Admins can enter product details and keep the storefront stocked with top-performing items.</p>
+        <h2>Stay Updated on New Drops</h2>
+        <p>Get notified when new merchandise arrives, exclusive deals, and limited edition items.</p>
+        <div style="margin-top: 20px;">
+          <input type="email" placeholder="Enter your email" style="padding: 10px; width: 250px; border-radius: 4px; border: 1px solid #ddd;" />
+          <button class="button button-primary" style="margin-left: 8px;">Subscribe</button>
+        </div>
       </div>
-      <form id="productForm" class="admin-form" enctype="multipart/form-data">
-        <label>Product title</label>
-        <input id="productTitle" type="text" placeholder="Example: Smart Speaker" />
-        <label>Description</label>
-        <textarea id="productDescription" placeholder="Short product description."></textarea>
-        <label>Category</label>
-        <input id="productCategory" type="text" placeholder="Category name" />
-        <label>Price</label>
-        <input id="productPrice" type="number" step="0.01" placeholder="49.99" />
-        <label>Image URL</label>
-        <input id="productImage" type="url" placeholder="https://example.com/image.jpg" />
-        <label>Or upload image</label>
-        <input id="productImageFile" type="file" accept="image/*" />
-        <button id="productSubmit" class="button button-secondary">Upload Product</button>
-      </form>
     </section>
   </main>
 
@@ -139,14 +160,32 @@
   </div>
 
   <footer class="footer">
-    <div>
-      <strong>DropWeb</strong>
-      <p>Built with modern web tech for dropshippers ready to scale.</p>
+    <div class="footer-content">
+      <div>
+        <strong>⭐ Astarr Life</strong>
+        <p>Exclusive Merchandise & Pop Culture Collections</p>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="#shop">All Items</a>
+        <a href="#shop">New Arrivals</a>
+        <a href="#shop">Limited Edition</a>
+      </div>
+      <div class="footer-links">
+        <h4>Customer</h4>
+        <a href="#orders">Track Orders</a>
+        <a href="mailto:support@astarrlife.com">Support</a>
+        <a href="#home">About Us</a>
+      </div>
+      <div class="footer-links">
+        <h4>Collections</h4>
+        <a href="#shop">Anime</a>
+        <a href="#shop">Gaming</a>
+        <a href="#shop">Pop Culture</a>
+      </div>
     </div>
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#orders">Orders</a>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Astarr Life. All rights reserved. | Premium Merchandise Platform</p>
     </div>
   </footer>
 

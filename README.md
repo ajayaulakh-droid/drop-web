@@ -1,16 +1,17 @@
-# Dropshipping Website
+# Astarr Life
 
-A complete dropshipping website built with Python, Flask, and a modern storefront.
+A premium mystery drop and exclusive unboxing experience platform built with Python, Flask, and modern web technologies.
 
 ## Features
 
-- Landing page with featured products
-- Customer registration and login
-- Shopping cart and checkout
-- Address capture and order creation
-- Admin product uploads and order dashboard
-- Razorpay-ready checkout support
-- Secure session and CSP headers
+- 🎁 Mystery drop storefront with curated products
+- 🔐 Secure customer authentication and login
+- 🛒 Smart cart and checkout system
+- 💳 Razorpay integration for Indian customers
+- 📦 Order tracking and management
+- 🔑 Separate admin portal (protected login)
+- 📱 Fully responsive mobile experience
+- 🎨 Premium dark theme with mystery box aesthetic
 
 ## Run locally with Python
 
@@ -62,10 +63,15 @@ A complete dropshipping website built with Python, Flask, and a modern storefron
   - `A` record to your server IP, or
   - `CNAME` to the provider’s assigned hostname.
 
-## Admin access
+## Admin Portal
 
-- Email: `ajayaulakhajay@gmail.com`
-- Password: `Ajay#8900`
+A separate, login-protected admin panel at `/admin`:
+- Upload new mystery drops
+- Manage product listings  
+- View all customer orders
+- Track order status
+
+**Access**: Email: `ajayaulakhajay@gmail.com` | Password: `Ajay#8900`
 
 ## Notes
 

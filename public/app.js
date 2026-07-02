@@ -15,7 +15,8 @@ const state = {
   user: null,
   products: [],
   cart: [],
-  orders: []
+  orders: [],
+  activeCategory: 'all'
 };
 
 const elements = {
@@ -31,8 +32,7 @@ const elements = {
   loginButton: document.getElementById('loginButton'),
   closeModal: document.getElementById('closeModal'),
   shopNowButton: document.getElementById('shopNowButton'),
-  adminDemoButton: document.getElementById('adminDemoButton'),
-  productForm: document.getElementById('productForm')
+  learnMoreButton: document.getElementById('learnMoreButton')
 };
 
 async function loadProducts() {
@@ -42,7 +42,11 @@ async function loadProducts() {
 }
 
 function renderProducts() {
-  elements.productGrid.innerHTML = state.products.map(product => `
+  const filtered = state.activeCategory === 'all' 
+    ? state.products 
+    : state.products.filter(p => p.category === state.activeCategory);
+  
+  elements.productGrid.innerHTML = filtered.map(product => `
     <article class="product-tile">
       <img src="${product.image}" alt="${product.title}" />
       <div class="product-content">
@@ -51,8 +55,8 @@ function renderProducts() {
           <p>${product.description}</p>
         </div>
         <div class="product-footer">
-          <strong>$${product.price.toFixed(2)}</strong>
-          <button class="button button-secondary" onclick="addToCart('${product.id}')">Add to cart</button>
+          <strong>₹${product.price.toFixed(0)}</strong>
+          <button class="button button-secondary" onclick="addToCart('${product.id}')">Add to Cart</button>
         </div>
       </div>
     </article>
@@ -80,7 +84,7 @@ function renderLoginState() {
 
 function openLoginModal() {
   elements.modal.classList.remove('hidden');
-  elements.modalTitle.textContent = 'Join DropWeb';
+  elements.modalTitle.textContent = 'Join Astarr Life';
   elements.authForms.innerHTML = `
     <form id="loginForm" class="auth-form">
       <label>Email</label>
@@ -204,21 +208,21 @@ function renderCart() {
     return;
   }
   if (!state.cart.length) {
-    elements.cartItems.innerHTML = '<p>Your cart is empty. Add some products to continue.</p>';
-    elements.cartTotal.textContent = '$0.00';
+    elements.cartItems.innerHTML = '<p>Your mystery cart is empty. Add some drops to continue.</p>';
+    elements.cartTotal.textContent = '₹0';
     return;
   }
   elements.cartItems.innerHTML = state.cart.map(item => `
     <div class="cart-item">
       <div>
         <strong>${item.title}</strong>
-        <span>${item.quantity} × $${item.price.toFixed(2)}</span>
+        <span>${item.quantity} × ₹${item.price.toFixed(0)}</span>
       </div>
-      <span>$${(item.price * item.quantity).toFixed(2)}</span>
+      <span>₹${(item.price * item.quantity).toFixed(0)}</span>
     </div>
   `).join('');
   const total = state.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  elements.cartTotal.textContent = `$${total.toFixed(2)}`;
+  elements.cartTotal.textContent = `₹${total.toFixed(0)}`;
 }
 
 async function finalizeCheckout(address, paymentData = {}) {
@@ -336,7 +340,7 @@ function renderOrders() {
         </div>
         <strong>${order.status}</strong>
       </header>
-      <p>${order.items.length} product(s) • Total $${order.total.toFixed(2)}</p>
+      <p>${order.items.length} drop(s) • Total ₹${order.total.toFixed(0)}</p>
       <p><strong>Ship to:</strong> ${order.address}</p>
       <div>
         ${order.items.map(item => `<p>${item.quantity} × ${item.title}</p>`).join('')}
@@ -347,35 +351,9 @@ function renderOrders() {
 
 async function createProduct(event) {
   event.preventDefault();
-  if (!state.user || state.user.role !== 'admin') {
-    alert('Admin login required to upload products.');
-    return;
-  }
-  const title = document.getElementById('productTitle').value.trim();
-  const description = document.getElementById('productDescription').value.trim();
-  const category = document.getElementById('productCategory').value.trim();
-  const price = document.getElementById('productPrice').value;
-  const imageUrl = document.getElementById('productImage').value.trim();
-  const imageFile = document.getElementById('productImageFile').files[0];
-
-  const formData = new FormData();
-  formData.append('title', title);
-  formData.append('description', description);
-  formData.append('category', category);
-  formData.append('price', price);
-  if (imageUrl) formData.append('imageUrl', imageUrl);
-  if (imageFile) formData.append('imageFile', imageFile);
-
-  const res = await fetch(api.adminCreate, {
-    method: 'POST',
-    body: formData
-  });
-  const payload = await res.json();
-  if (!res.ok) return alert(payload.error || 'Product upload failed.');
-  alert('Product uploaded successfully.');
-  document.getElementById('productForm').reset();
-  loadProducts();
+  // This form is no longer on the main page - moved to admin portal
 }
+
 
 function closeModal() {
   elements.modal.classList.add('hidden');
@@ -387,9 +365,17 @@ window.onclick = event => {
 };
 
 elements.checkoutButton.onclick = checkout;
-elements.shopNowButton.onclick = () => location.hash = '#products';
-elements.adminDemoButton.onclick = () => window.location.href = '/admin.html';
-elements.productForm.onsubmit = createProduct;
+elements.shopNowButton.onclick = () => location.hash = '#shop';
+
+// Category filtering
+document.querySelectorAll('.category-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    state.activeCategory = this.dataset.category;
+    renderProducts();
+  });
+});
 
 async function init() {
   await loadProducts();

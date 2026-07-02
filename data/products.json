@@ -1,26 +1,82 @@
 [
   {
     "id": "prod-1",
-    "title": "Smart Living Speaker",
-    "description": "Premium voice-enabled speaker with ambient lighting and wireless charging.",
-    "category": "Electronics",
-    "price": 69.99,
-    "image": "https://images.unsplash.com/photo-1512499617640-c2f999018b72?auto=format&fit=crop&w=900&q=80"
+    "title": "Dragon Ball Z Battle Tee",
+    "description": "Premium cotton t-shirt with iconic character design",
+    "category": "anime",
+    "price": 599,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
   },
   {
     "id": "prod-2",
-    "title": "Eco Home Essentials Kit",
-    "description": "A sustainable starter set for a modern home, curated for dropshipping success.",
-    "category": "Home",
-    "price": 39.95,
-    "image": "https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=900&q=80"
+    "title": "Attack on Titan Hoodie",
+    "description": "Comfortable fleece hoodie with embossed logo",
+    "category": "anime",
+    "price": 1299,
+    "image": "https://images.unsplash.com/photo-1556821552-5f8f8f5f5f5f?auto=format&fit=crop&w=900&q=80"
   },
   {
     "id": "prod-3",
-    "title": "Fitness Recovery Set",
-    "description": "Massage roller, resistance band, and recovery kit designed for active shoppers.",
-    "category": "Fitness",
-    "price": 29.99,
-    "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+    "title": "Gaming Setup Cup",
+    "description": "Insulated gaming mug - keep your drinks warm while gaming",
+    "category": "gaming",
+    "price": 399,
+    "image": "https://images.unsplash.com/photo-1514432324607-2e467f4af445?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-4",
+    "title": "Gamer's Backpack Pro",
+    "description": "Durable gaming backpack with laptop compartment",
+    "category": "gaming",
+    "price": 2299,
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-5",
+    "title": "Star Wars Legacy Tee",
+    "description": "Classic Star Wars print on premium fabric",
+    "category": "pop-culture",
+    "price": 699,
+    "image": "https://images.unsplash.com/photo-1503341960993-ff8ac63fc206?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-6",
+    "title": "Marvel Heroes Combo Pack",
+    "description": "T-shirt + Hoodie bundle with your favorite heroes",
+    "category": "pop-culture",
+    "price": 1799,
+    "image": "https://images.unsplash.com/photo-1554062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-7",
+    "title": "Minimalist Canvas Art Tee",
+    "description": "Subtle design perfect for everyday wear",
+    "category": "lifestyle",
+    "price": 549,
+    "image": "https://images.unsplash.com/photo-1505298462220-7f60dc871dd0?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-8",
+    "title": "Urban Explorer Jacket",
+    "description": "Lightweight jacket for urban adventures",
+    "category": "lifestyle",
+    "price": 2499,
+    "image": "https://images.unsplash.com/photo-1551028719-00167b16ebc5?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-9",
+    "title": "Limited Ed. Retro Tee",
+    "description": "Only 100 units made - Retro 90s vibes",
+    "category": "limited",
+    "price": 899,
+    "image": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": "prod-10",
+    "title": "Exclusive Mystery Box",
+    "description": "Surprise bundle worth 5x the price!",
+    "category": "limited",
+    "price": 1999,
+    "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80"
   }
 ]

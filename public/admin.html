@@ -3,107 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DropWeb Admin</title>
+  <title>Astarr Life • Admin Portal</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-container { max-width: 1200px; margin: 0 auto; padding: 40px 32px; }
+    .admin-section { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 32px; margin-bottom: 32px; }
+    .admin-form { display: flex; flex-direction: column; gap: 16px; }
+    .admin-form label { font-weight: 500; color: #cfdcff; }
+    .admin-form input, .admin-form textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #eef2ff; padding: 12px; }
+    .hidden { display: none; }
+    .order-item { background: rgba(255,255,255,0.03); border-left: 3px solid #67a0ff; padding: 16px; margin-bottom: 16px; border-radius: 4px; }
+  </style>
 </head>
 <body>
-  <div class="admin-shell">
-    <header class="topbar">
-      <div class="brand">DropWeb Admin</div>
-      <button id="logoutButton" class="button button-ghost">Logout</button>
-    </header>
-    <main class="section-large">
-      <h1>Product Upload and Order Dashboard</h1>
-      <section class="section-light">
-        <h2>Add New Product</h2>
-        <form id="adminForm" class="admin-form" enctype="multipart/form-data">
-          <label>Product title</label>
-          <input id="adminTitle" type="text" required />
+  <header class="topbar">
+    <div class="brand">Astarr Life • Admin</div>
+    <nav class="nav-links">
+      <a href="/">← Back to Store</a>
+      <button id="logoutButton" class="button button-ghost hidden">Logout</button>
+    </nav>
+  </header>
+
+  <main class="admin-container">
+    <div id="loginSection" class="admin-section">
+      <h2>🔐 Admin Portal Access</h2>
+      <form id="adminLoginForm" class="admin-form">
+        <label>Email</label>
+        <input id="adminEmail" type="email" required />
+        <label>Password</label>
+        <input id="adminPassword" type="password" required />
+        <button type="submit" class="button button-primary">Enter Admin Portal</button>
+      </form>
+    </div>
+
+    <div id="dashboardSection" class="hidden">
+      <h2 style="margin-top: 0;">Welcome to Astarr Life Admin</h2>
+
+      <div class="admin-section">
+        <h3>➕ Add New Mystery Drop</h3>
+        <form id="addProductForm" class="admin-form" enctype="multipart/form-data">
+          <label>Mystery Box Title</label>
+          <input id="productTitle" type="text" placeholder="e.g., Tech Mystery Box Vol.3" required />
           <label>Description</label>
-          <textarea id="adminDescription"></textarea>
+          <textarea id="productDesc" placeholder="What's inside this mystery drop..."></textarea>
           <label>Category</label>
-          <input id="adminCategory" type="text" />
-          <label>Price</label>
-          <input id="adminPrice" type="number" step="0.01" required />
-          <label>Image URL</label>
-          <input id="adminImageUrl" type="url" />
-          <label>Or upload image</label>
-          <input id="adminImageFile" type="file" accept="image/*" />
-          <button class="button button-primary">Upload product</button>
+          <input id="productCategory" type="text" placeholder="e.g., Tech, Lifestyle, Premium" />
+          <label>Price (₹)</label>
+          <input id="productPrice" type="number" step="1" placeholder="999" required />
+          <label>Box Image URL</label>
+          <input id="productImage" type="url" placeholder="https://..." />
+          <label>Or Upload Image</label>
+          <input id="productImageFile" type="file" accept="image/*" />
+          <button type="submit" class="button button-primary">📦 Add to Drops</button>
         </form>
-      </section>
-      <section class="section-light">
-        <h2>Order Dashboard</h2>
-        <div id="adminOrders" class="order-list"></div>
-      </section>
-    </main>
-    <script>
-      const adminApi = {
-        profile: '/api/profile',
-        login: '/api/login',
-        logout: '/api/logout',
-        adminCreate: '/api/admin/products',
-        orders: '/api/orders'
-      };
+      </div>
 
-      async function fetchAdminProfile() {
-        const res = await fetch(adminApi.profile);
-        if (!res.ok) {
-          window.location.href = '/';
-          return;
-        }
+      <div class="admin-section">
+        <h3>📋 Recent Orders</h3>
+        <div id="ordersList" style="max-height: 500px; overflow-y: auto;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const api = { login: '/api/login', profile: '/api/profile', logout: '/api/logout', adminProducts: '/api/admin/products', orders: '/api/orders' };
+    let currentUser = null;
+
+    async function checkAdmin() {
+      const res = await fetch(api.profile);
+      if (res.ok) {
         const user = await res.json();
-        if (user.role !== 'admin') {
-          alert('Admin access required.');
-          window.location.href = '/';
-          return;
+        if (user.role === 'admin') {
+          currentUser = user;
+          showDashboard();
+          loadOrders();
         }
       }
+    }
 
-      async function loadOrders() {
-        const res = await fetch(adminApi.orders);
-        if (!res.ok) return;
-        const orders = await res.json();
-        document.getElementById('adminOrders').innerHTML = orders.map(order => `
-          <article class="order-card">
-            <header>
-              <div>
-                <h3>Order #${order.id.slice(0, 8)}</h3>
-                <p>${new Date(order.createdAt).toLocaleString()}</p>
-              </div>
-              <strong>${order.status}</strong>
-            </header>
-            <p>${order.items.length} product(s) • $${order.total.toFixed(2)}</p>
-            <p><strong>Customer:</strong> ${order.name} • ${order.email}</p>
-            <p><strong>Address:</strong> ${order.address}</p>
-          </article>
-        `).join('');
+    function showLogin() {
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('logoutButton').classList.add('hidden');
+    }
+
+    function showDashboard() {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.remove('hidden');
+      document.getElementById('logoutButton').classList.remove('hidden');
+    }
+
+    async function adminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const res = await fetch(api.login, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok || data.user.role !== 'admin') {
+        return alert(data.error || 'Admin login failed');
       }
-
-      async function uploadProduct(event) {
-        event.preventDefault();
-        const form = document.getElementById('adminForm');
-        const formData = new FormData(form);
-        const res = await fetch(adminApi.adminCreate, {
-          method: 'POST',
-          body: formData
-        });
-        const result = await res.json();
-        if (!res.ok) return alert(result.error || 'Upload failed.');
-        alert('Product uploaded successfully.');
-        form.reset();
-      }
-
-      async function logout() {
-        await fetch(adminApi.logout, { method: 'POST' });
-        window.location.href = '/';
-      }
-
-      document.getElementById('adminForm').addEventListener('submit', uploadProduct);
-      document.getElementById('logoutButton').addEventListener('click', logout);
-      fetchAdminProfile();
+      currentUser = data.user;
+      showDashboard();
       loadOrders();
-    </script>
-  </div>
+    }
+
+    async function addProduct(e) {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('title', document.getElementById('productTitle').value);
+      formData.append('description', document.getElementById('productDesc').value);
+      formData.append('category', document.getElementById('productCategory').value);
+      formData.append('price', document.getElementById('productPrice').value);
+      const imageUrl = document.getElementById('productImage').value.trim();
+      if (imageUrl) formData.append('imageUrl', imageUrl);
+      const imageFile = document.getElementById('productImageFile').files[0];
+      if (imageFile) formData.append('imageFile', imageFile);
+
+      const res = await fetch(api.adminProducts, { method: 'POST', body: formData });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'Failed to add product');
+      alert('Mystery drop added!');
+      document.getElementById('addProductForm').reset();
+    }
+
+    async function loadOrders() {
+      const res = await fetch(api.orders);
+      if (!res.ok) return;
+      const orders = await res.json();
+      document.getElementById('ordersList').innerHTML = orders.map(o => `
+        <div class="order-item">
+          <p><strong>#${o.id.slice(0, 8)}</strong> from <strong>${o.name}</strong></p>
+          <p>📦 ${o.items.length} item(s) • ₹${o.total}</p>
+          <p>${o.email}</p>
+          <p><em>${o.address}</em></p>
+        </div>
+      `).join('') || '<p>No orders yet</p>';
+    }
+
+    async function logout() {
+      await fetch(api.logout, { method: 'POST' });
+      currentUser = null;
+      document.getElementById('adminEmail').value = '';
+      document.getElementById('adminPassword').value = '';
+      showLogin();
+    }
+
+    document.getElementById('adminLoginForm').onsubmit = adminLogin;
+    document.getElementById('addProductForm').onsubmit = addProduct;
+    document.getElementById('logoutButton').onclick = logout;
+    checkAdmin();
+  </script>
 </body>
 </html>
